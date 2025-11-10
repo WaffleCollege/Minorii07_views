@@ -1,5 +1,3 @@
-import os
-
 from flask import Flask
 # SQLAlchemyをインポート
 from flask_sqlalchemy import SQLAlchemy
