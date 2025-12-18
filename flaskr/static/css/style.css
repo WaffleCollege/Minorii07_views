@@ -1,0 +1,150 @@
+/* --- 完成版： クリーン＆フレーム（フル装備） --- */
+
+/* 1. 基本設定（body, h1） */
+body {
+    background-color: #f7f9fc;
+    color: #4a4a4a;
+    font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 1rem;
+    box-sizing: border-box;
+}
+
+h1 {
+    text-align: center;
+    color: #93b5ee;
+    font-weight: 600;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+}
+
+/* 2. フォーム本体（カード型デザイン） */
+form {
+    background-color: #ffffff;
+    padding: 3rem;
+    border-radius: 12px;
+    border: 1px solid #e1e8f3;
+    box-shadow: 0 8px 30px rgba(179, 207, 251, 0.2);
+    width: 90%;
+    max-width: 550px;
+    box-sizing: border-box;
+    margin: 2rem auto;
+}
+
+form p {
+    margin-bottom: 1.5rem;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    color: #7a7a7a;
+}
+
+/* 3. 入力欄（テキストエリア含む） */
+input[name="title"],
+input[name="user_name"],
+textarea[name="body"] {
+    width: 100%;
+    padding: 1rem;
+    background-color: #f7f9fc;
+    color: #4a4a4a;
+    border: 2px solid #e1e8f3;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 1rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* ★追加提案3： マウスが乗った時 */
+input[name="title"]:hover,
+input[name="user_name"]:hover,
+textarea[name="body"]:hover {
+    border-color: #c0d6f5; /* 少し薄い青 */
+}
+
+/* ★クリック（フォーカス）した時 */
+input[name="title"]:focus,
+input[name="user_name"]:focus,
+textarea[name="body"]:focus {
+    border-color: #a0c4ff; /* メインのパステルブルー */
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(160, 196, 255, 0.3);
+}
+
+/* ★追加提案1： プレースホルダー（ヒント文字） */
+input::placeholder,
+textarea::placeholder {
+    color: #b0c4de;
+    opacity: 1;
+}
+
+/* 4. 投稿ボタン（カプセル型） */
+button[type="submit"] {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    background-color: #a0c4ff;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    border-radius: 30px;
+}
+
+button[type="submit"]:hover {
+    background-color: #8daeec;
+    transform: translateY(-2px);
+}
+
+/* 5. 「一覧に戻る」リンク（ボタン風） */
+/* (body直下の p タグで、formの外にあるものを想定) */
+body > p {
+    text-align: center;
+    margin-top: 2rem;
+    margin-bottom: 2rem; /* 下にも余白を追加 */
+}
+
+/* ★追加提案2： リンクをボタン風に */
+body > p > a {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border: 2px solid #a0c4ff;
+    color: #a0c4ff;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+}
+
+/* ★追加提案2： リンクのホバー時（色反転） */
+body > p > a:hover {
+    background-color: #a0c4ff;
+    color: white;
+}
+
+/* 6. フラッシュメッセージ（エラー/成功） */
+/* HTML側を <div class="flash flash-{{ category }}">{{ message }}</div>
+   のように変更した場合に適用されます */
+.flash {
+    padding: 1rem;
+    margin: 1rem auto;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 550px;
+    box-sizing: border-box;
+    font-weight: 500;
+}
+.flash-error {
+    background-color: #ffebee;
+    color: #c62828;
+    border: 1px solid #ffcdd2;
+}
+.flash-success {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    border: 1px solid #c8e6c9;
+}
